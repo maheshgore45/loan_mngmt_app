@@ -1,0 +1,19 @@
+USE DATABASE PROJECT;
+
+USE SCHEMA DW;
+desc table DIM_BRANCH;
+CREATE OR REPLACE TABLE DIM_BRANCH(
+    SK_BRANCH       INT ,    
+    BRANCH_ID       VARCHAR(20),    
+    BRANCH_NAME     VARCHAR(100),
+    REGION          VARCHAR(20),
+    CITY            VARCHAR(50),
+    STATE           VARCHAR(2),     
+    COUNTRY         VARCHAR(50),       
+    OPEN_DATE       DATE,
+    STATUS          VARCHAR(20)
+);
+
+SELECT * FROM DIM_BRANCH;
+
+TRUNCATE TABLE DIM_BRANCH;

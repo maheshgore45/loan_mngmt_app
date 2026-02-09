@@ -1,0 +1,35 @@
+USE DATABASE PROJECT;
+
+USE SCHEMA RAW;
+
+CREATE OR REPLACE TABLE transactions_data (
+    TXN_ID STRING,
+    TXN_LINE_ID STRING,
+    TXN_DATE STRING,
+    LOAN_ID STRING,
+    BORROWER_ID STRING,
+    BRANCH_ID STRING,
+    TXN_TYPE STRING,
+    AMOUNT STRING,
+    INTEREST_COMPONENT STRING,
+    FEE_COMPONENT STRING,
+    PAYMENT_MODE STRING,
+    TXN_STATUS STRING
+    --LOAD_TS TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+    -- SOURCE_FILE_NAME string
+);
+
+CREATE OR REPLACE PIPE transaction_data_pipe
+AUTO_INGEST = True 
+AS
+COPY INTO transactions_data
+FROM @raw_stage/transactions
+ON_ERROR = continue;
+
+TRUNCATE TABLE TRANSACTIONS_DATA;
+
+SELECT * FROM transactions_data;
+
+alter pipe transaction_data_pipe refresh;
+
+ALTER PIPE TRANSACTION_DATA_PIPE set pipe_execution_paused=true;

@@ -1,0 +1,26 @@
+USE DATABASE PROJECT;
+
+USE SCHEMA QUARANTINE;
+
+CREATE OR REPLACE TABLE BORROWERS_REJECTS (
+    REJECT_ID          NUMBER AUTOINCREMENT,
+    BORROWER_ID        STRING,
+    FIRST_NAME         STRING,
+    LAST_NAME          STRING,
+    EMAIL              STRING,
+    PHONE              STRING,
+    SEGMENT            STRING,
+    CITY               STRING,
+    STATE              STRING,
+    EMPLOYMENT_TYPE    STRING,
+    COUNTRY            STRING,
+    DOB_RAW            STRING,
+    UPDATED_AT      STRING,
+    REJECT_REASON      STRING,
+    STATUS             NUMBER(1),
+    LOAD_DATE          TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+);
+
+SELECT * FROM BORROWERS_REJECTS;
+
+truncate table borrowers_rejects;
